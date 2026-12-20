@@ -1,0 +1,44 @@
+# Chapter 1. Library requests
+
+A request is a concept.
+A librarian is a concept.
+Every request has a unique identifier.
+Every librarian has a unique identifier.
+Every request has exactly one librarian.
+Every request has exactly one outcome.
+
+## Decisions
+
+The only outcomes of a request are acceptance, rejection and timeout.
+For every outcome of a request, this specification must define a response.
+When a request ends in acceptance, its librarian must send a confirmation for that request within five seconds.
+When a request ends in rejection, its librarian must send a refusal.
+When a request ends in timeout, the choice of response is implementation-defined.
+
+# Chapter 2. Request states
+
+The only values for the state of a request are pending and finished.
+Every request starts in pending.
+The event finish applies to a request.
+On finish, a request moves from pending to finished.
+For a request, finished is terminal.
+
+# Chapter 3. Two requests
+
+Record Desk describes a librarian with identifier "D".
+Record First describes a request with identifier "A".
+Record Second describes a request with identifier "B".
+First has Desk as its librarian.
+Second has Desk as its librarian.
+
+## State history
+
+The event finish occurs for First.
+The event finish occurs for Second.
+
+## Response history
+
+At second 0, First ends in acceptance.
+At second 1, Second ends in acceptance.
+At second 5, Desk sends a confirmation for First.
+Time advances to second 6.

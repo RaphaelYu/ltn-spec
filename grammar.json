@@ -1,0 +1,694 @@
+{
+  "format": "ltn-language/draft-31",
+  "annotations": [
+    {"kind":"requirement","example":"Requirement pong-reply.","pattern":"/^Requirement ([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?: replaces ([a-z][a-z0-9]*(?:-[a-z0-9]+)*(?: and [a-z][a-z0-9]*(?:-[a-z0-9]+)*)*))?\\.$/"}
+  ],
+  "rules": [
+    {
+      "id": "G01",
+      "chapter": 12,
+      "kind": "procedureForce",
+      "example": "Each step inherits the force of its procedure.",
+      "pattern": "/^Each step inherits the force of its procedure\\.$/"
+    },
+    {
+      "id": "G02",
+      "chapter": 12,
+      "kind": "procedure",
+      "example": "For a connection, its sender must follow the sending procedure.",
+      "pattern": "/^For an? ([a-z]+), its ([a-z]+) (must|should|may) follow the ([a-z]+) procedure\\.$/"
+    },
+    {
+      "id": "G03",
+      "chapter": 12,
+      "kind": "procedureSteps",
+      "example": "The sending procedure has steps prepare then transmit.",
+      "pattern": "/^The ([a-z]+) procedure has steps ([a-z]+(?: then [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G04",
+      "chapter": 12,
+      "kind": "procedureEntry",
+      "example": "The sending procedure requires the open state at entry.",
+      "pattern": "/^The ([a-z]+) procedure requires the ([a-z]+) state at entry\\.$/"
+    },
+    {
+      "id": "G05",
+      "chapter": 12,
+      "kind": "procedureAbort",
+      "example": "When a connection leaves the open state, the sender must abort the current sending procedure.",
+      "pattern": "/^When an? ([a-z]+) leaves the ([a-z]+) state, the ([a-z]+) must abort the current ([a-z]+) procedure\\.$/"
+    },
+    {
+      "id": "G06",
+      "chapter": 12,
+      "kind": "procedureDuty",
+      "example": "While a connection is open, its specification must handle received messages.",
+      "pattern": "/^While an? ([a-z]+) is ([a-z]+), its ([a-z]+) (must|should|may) handle ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G07",
+      "chapter": 12,
+      "kind": "procedureHandler",
+      "example": "The handling procedure handles received messages on the receipt event.",
+      "pattern": "/^The ([a-z]+) procedure handles ([a-z]+(?: [a-z]+)*) on the ([a-z]+) event\\.$/"
+    },
+    {
+      "id": "G08",
+      "chapter": 12,
+      "kind": "procedureAction",
+      "example": "Local starts the sending procedure for North.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) (starts|aborts) the ([a-z]+) procedure for ([A-Z][A-Za-z0-9]*)\\.$/"
+    },
+    {
+      "id": "G09",
+      "chapter": 12,
+      "kind": "procedureAction",
+      "example": "Local performs prepare in the sending procedure for North.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) performs ([a-z]+) in the ([a-z]+) procedure for ([A-Z][A-Za-z0-9]*)\\.$/"
+    },
+    {
+      "id": "G10",
+      "chapter": 11,
+      "kind": "sequence",
+      "example": "A message consists of ordered fragments.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) consists of ordered ([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G11",
+      "chapter": 11,
+      "kind": "join",
+      "example": "The combined payload of a message joins the payload of its fragments in delivery order.",
+      "pattern": "/^The combined ([a-z]+(?: [a-z]+)*) of an? ([a-z]+(?: [a-z]+)?) joins the ([a-z]+(?: [a-z]+)*) of its ([a-z]+)s in delivery order\\.$/"
+    },
+    {
+      "id": "G12",
+      "chapter": 11,
+      "kind": "orderRule",
+      "example": "Every message must preserve the order of its fragments.",
+      "pattern": "/^Every ([a-z]+(?: [a-z]+)?) must preserve the order of its ([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G13",
+      "chapter": 11,
+      "kind": "encodingRule",
+      "example": "The combined payload of every text message must be valid UTF-8.",
+      "pattern": "/^The combined ([a-z]+(?: [a-z]+)*) of every ([a-z]+(?: [a-z]+)?) must be valid UTF-8\\.$/"
+    },
+    {
+      "id": "G14",
+      "chapter": 11,
+      "kind": "sequenceEvidence",
+      "example": "For Greeting, the sent order is Head then Tail.",
+      "pattern": "/^For ([A-Z][A-Za-z0-9]*), the (sent order|delivered order|delivered prefix) is ([A-Z][A-Za-z0-9]*(?: then [A-Z][A-Za-z0-9]*)*)\\.$/"
+    },
+    {
+      "id": "G15",
+      "chapter": 10,
+      "kind": "multiplicity",
+      "example": "An offer lists extensions.",
+      "pattern": "/^An? ([a-z]+) lists (selected )?([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G16",
+      "chapter": 10,
+      "kind": "membership",
+      "example": "Every selected extension must belong to the corresponding offer.",
+      "pattern": "/^Every selected ([a-z]+) must belong to the corresponding ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G17",
+      "chapter": 6,
+      "kind": "correlatedEquality",
+      "example": "For each pong sent in reply to a ping, the application data of the pong must equal the application data of that ping byte for byte.",
+      "pattern": "/^For each ([a-z]+) sent in reply to an? ([a-z]+), the ([a-z]+(?: [a-z]+)*) of the \\1 must equal the ([a-z]+(?: [a-z]+)*) of that \\2( byte for byte)?\\.$/"
+    },
+    {
+      "id": "G18",
+      "chapter": 6,
+      "kind": "correlatedEquality",
+      "example": "Whenever a receipt answers an order, the order code of the receipt must equal the reference of that order.",
+      "pattern": "/^Whenever an? ([a-z]+) answers an? ([a-z]+), the ([a-z]+(?: [a-z]+)*) of the \\1 must equal the ([a-z]+(?: [a-z]+)*) of that \\2( byte for byte)?\\.$/"
+    },
+    {
+      "id": "G19",
+      "chapter": 6,
+      "kind": "correlation",
+      "example": "Q answers A.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) answers ([A-Z][A-Za-z0-9]*)\\.$/"
+    },
+    {
+      "id": "G20",
+      "chapter": 6,
+      "kind": "correlation",
+      "example": "Q is unsolicited.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) is unsolicited\\.$/"
+    },
+    {
+      "id": "G21",
+      "chapter": 6,
+      "kind": "correlation",
+      "example": "It is unknown what Q answers.",
+      "pattern": "/^It is unknown what ([A-Z][A-Za-z0-9]*) answers\\.$/"
+    },
+    {
+      "id": "G22",
+      "chapter": 3,
+      "kind": "initial",
+      "example": "Every request starts in pending.",
+      "pattern": "/^Every ([a-z]+) starts in ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G23",
+      "chapter": 3,
+      "kind": "event",
+      "example": "The event finish applies to a request.",
+      "pattern": "/^The event ([a-z]+) applies to an? ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G24",
+      "chapter": 3,
+      "kind": "transition",
+      "example": "On finish, a request moves from pending to finished.",
+      "pattern": "/^On ([a-z]+), an? ([a-z]+) moves from ([a-z]+) to ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G25",
+      "chapter": 3,
+      "kind": "terminal",
+      "example": "For a request, finished is terminal.",
+      "pattern": "/^For an? ([a-z]+), ([a-z]+) is terminal\\.$/"
+    },
+    {
+      "id": "G26",
+      "chapter": 3,
+      "kind": "transition",
+      "example": "A session rejects senddata while sent.",
+      "pattern": "/^An? ([a-z]+) rejects ([a-z]+) while ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G27",
+      "chapter": 3,
+      "kind": "occurrence",
+      "example": "The event finish occurs for R2.",
+      "pattern": "/^The event ([a-z]+) occurs for ([A-Z][A-Za-z0-9]*)\\.$/"
+    },
+    {
+      "id": "G28",
+      "chapter": 2,
+      "kind": "requiredAttribute",
+      "example": "Every message must have a known length.",
+      "pattern": "/^Every ([a-z]+(?: [a-z]+)?) must have a known ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G29",
+      "chapter": 2,
+      "kind": "derivation",
+      "example": "Two distinct endpoints are peers if they belong to the same connection.",
+      "pattern": "/^Two distinct ([a-z]+)s are ([a-z]+) if they belong to the same ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G30",
+      "chapter": 2,
+      "kind": "pairConstraint",
+      "example": "East and West must not be peers.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) and ([A-Z][A-Za-z0-9]*) (must|must not) be ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G31",
+      "chapter": 2,
+      "kind": "role",
+      "example": "Every request has exactly one server.",
+      "pattern": "/^Every ([a-z]+) has (exactly|at least|at most) (one|1) ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G32",
+      "chapter": 2,
+      "kind": "multiplicity",
+      "example": "Every connection has exactly two endpoints.",
+      "pattern": "/^Every ([a-z]+) has (exactly|at least|at most) (two|zero|0|[2-9]|[1-9][0-9]+) ([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G33",
+      "chapter": 2,
+      "kind": "link",
+      "example": "One has Main as its server.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) has ([A-Z][A-Za-z0-9]*) as (?:its|an?) ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G34",
+      "chapter": 9,
+      "kind": "scalar",
+      "example": "Every opening request has version 13.",
+      "pattern": "/^Every ([a-z]+(?: [a-z]+)?) has ([a-z]+) (-?(?:0|[1-9][0-9]*))(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G35",
+      "chapter": 9,
+      "kind": "scalar",
+      "example": "The payload length of every control frame must be at most 125 bytes.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of every ([a-z]+(?: [a-z]+)?) must be (at most|at least|exactly) (-?(?:0|[1-9][0-9]*))(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G36",
+      "chapter": 9,
+      "kind": "scalar",
+      "example": "The version of every request must be from 1 through 3.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of every ([a-z]+(?: [a-z]+)?) must be from (-?(?:0|[1-9][0-9]*)) through (-?(?:0|[1-9][0-9]*))(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G37",
+      "chapter": 9,
+      "kind": "scalar",
+      "example": "Every code from 4000 through 4999 is reserved for private use.",
+      "pattern": "/^Every ([a-z]+(?: [a-z]+)?) from (-?(?:0|[1-9][0-9]*)) through (-?(?:0|[1-9][0-9]*)) is reserved for ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G38",
+      "chapter": 2,
+      "kind": "attribute",
+      "example": "The payload length of a control frame is a nonnegative integer measured in bytes.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of an? ([a-z]+(?: [a-z]+)?) is an? (integer|nonnegative integer) measured in ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G39",
+      "chapter": 2,
+      "kind": "attribute",
+      "example": "The length of a message is a nonnegative integer.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of an? ([a-z]+(?: [a-z]+)?) is an? (integer|nonnegative integer|boolean|string|byte sequence)\\.$/"
+    },
+    {
+      "id": "G40",
+      "chapter": 2,
+      "kind": "attribute",
+      "example": "The only values for the state of a message are queued and delivered.",
+      "pattern": "/^The only values for the ([a-z]+(?: [a-z]+)*) of an? ([a-z]+) are ([a-z]+(?:, [a-z]+)* and [a-z]+)\\.$/"
+    },
+    {
+      "id": "G41",
+      "chapter": 2,
+      "kind": "attribute",
+      "example": "Known values for the format of a message include text and binary.",
+      "pattern": "/^Known values for the ([a-z]+(?: [a-z]+)*) of an? ([a-z]+) include ([a-z]+(?:, [a-z]+)* and [a-z]+)\\.$/"
+    },
+    {
+      "id": "G42",
+      "chapter": 2,
+      "kind": "fact",
+      "example": "The length of Alpha is 32.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of ([A-Z][a-zA-Z0-9]*) is (.+)\\.$/"
+    },
+    {
+      "id": "G43",
+      "chapter": 2,
+      "kind": "identityKey",
+      "example": "Every message has a unique identifier.",
+      "pattern": "/^Every ([a-z]+(?: [a-z]+)?) has a unique identifier\\.$/"
+    },
+    {
+      "id": "G44",
+      "chapter": 2,
+      "kind": "record",
+      "example": "Record Alpha describes a message with identifier \"M-1\".",
+      "pattern": "/^(Record|Observation) ([A-Z][a-zA-Z0-9]*) describes an? ([a-z]+(?: [a-z]+)?) with (?:identifier \"([A-Za-z0-9._-]+)\"|an unknown identifier)\\.$/"
+    },
+    {
+      "id": "G45",
+      "chapter": 2,
+      "kind": "concept",
+      "example": "A message is a concept.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is a concept\\.$/"
+    },
+    {
+      "id": "G46",
+      "chapter": 2,
+      "kind": "concept",
+      "example": "A text message is a kind of message.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is a kind of ([a-z]+(?: [a-z]+)?)\\.$/"
+    },
+    {
+      "id": "G47",
+      "chapter": 1,
+      "kind": "section",
+      "example": "## Decisions",
+      "pattern": "/^## (.+)$/"
+    },
+    {
+      "id": "G48",
+      "chapter": 1,
+      "kind": "note",
+      "example": "Note: Each field record identifies one occurrence, even when values match.",
+      "pattern": "/^Note: (.+)$/"
+    },
+    {
+      "id": "G49",
+      "chapter": 1,
+      "kind": "sequenceRule",
+      "example": "When a request follows another request, its server must send a confirmation for that request.",
+      "pattern": "/^When a request follows another request, its ([a-z]+) must send a ([a-z]+) for that request\\.$/"
+    },
+    {
+      "id": "G50",
+      "chapter": 1,
+      "kind": "sequenceRule",
+      "example": "When request A follows request B, the server of A must send a confirmation for A.",
+      "pattern": "/^When request ([A-Z]) follows request ([A-Z]), the ([a-z]+) of ([A-Z]) must send a ([a-z]+) for ([A-Z])\\.$/"
+    },
+    {
+      "id": "G51",
+      "chapter": 1,
+      "kind": "response",
+      "example": "When a request ends in acceptance, its server must send a confirmation for that request.",
+      "pattern": "/^When a request ends in ([a-z]+), its ([a-z]+) must send a ([a-z]+) for that request\\.$/"
+    },
+    {
+      "id": "G52",
+      "chapter": 7,
+      "kind": "scopedRule",
+      "example": "When an endpoint receives a ping, it must reply with a pong on that connection unless it has already received a close on that connection.",
+      "pattern": "/^When an? ([a-z]+) receives an? ([a-z]+), it must reply with an? ([a-z]+) on that ([a-z]+) unless it has already received an? ([a-z]+) on that \\4\\.$/"
+    },
+    {
+      "id": "G53",
+      "chapter": 7,
+      "kind": "receive",
+      "example": "At second 0, Local receives A on North.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) receives ([A-Z][a-zA-Z0-9]*) on ([A-Z][a-zA-Z0-9]*)\\.$/"
+    },
+    {
+      "id": "G54",
+      "chapter": 7,
+      "kind": "send",
+      "example": "At second 4, Local sends a pong for B on North, consolidating replies.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) sends an? ([a-z]+) for ([A-Z][a-zA-Z0-9]*) on ([A-Z][a-zA-Z0-9]*)(, consolidating replies)?\\.$/"
+    },
+    {
+      "id": "G55",
+      "chapter": 8,
+      "kind": "consolidation",
+      "example": "When several pings await replies, the endpoint may answer just the most recently processed ping.",
+      "pattern": "/^When several ([a-z]+)s await replies, the ([a-z]+) may answer just the most recently processed \\1\\.$/"
+    },
+    {
+      "id": "G56",
+      "chapter": 8,
+      "kind": "process",
+      "example": "At second 2, Local processes A on North.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) processes ([A-Z][a-zA-Z0-9]*) on ([A-Z][a-zA-Z0-9]*)\\.$/"
+    },
+    {
+      "id": "G57",
+      "chapter": 4,
+      "kind": "norm",
+      "example": "When a request ends in acceptance, its server must send a confirmation for that request within five seconds, unless the request was marked silent before acceptance.",
+      "pattern": "/^When an? ([a-z]+) ends in ([a-z]+), its ([a-z]+) (must not|must|should not|should|may) send an? ([a-z]+) for that \\1(?: within (five|[0-9]+) seconds?)?(?:, unless the \\1 was marked ([a-z]+) before \\2)?\\.$/"
+    },
+    {
+      "id": "G58",
+      "chapter": 4,
+      "kind": "trigger",
+      "example": "At second 0, R1 ends in acceptance.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) ends in ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G59",
+      "chapter": 4,
+      "kind": "mark",
+      "example": "At second 0, R1 is marked silent.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) is marked ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G60",
+      "chapter": 4,
+      "kind": "send",
+      "example": "At second 3, Main sends a confirmation for R2.",
+      "pattern": "/^At second ([0-9]+), ([A-Z][a-zA-Z0-9]*) sends an? ([a-z]+) for ([A-Z][a-zA-Z0-9]*)\\.$/"
+    },
+    {
+      "id": "G61",
+      "chapter": 4,
+      "kind": "clock",
+      "example": "Time advances to second 6.",
+      "pattern": "/^Time advances to second ([0-9]+)\\.$/"
+    },
+    {
+      "id": "G62",
+      "chapter": 1,
+      "kind": "chapter",
+      "example": "# Chapter 1. Requests",
+      "pattern": "/^# (.+)$/"
+    },
+    {
+      "id": "G63",
+      "chapter": 5,
+      "kind": "domain",
+      "example": "Known outcomes of a request include acceptance and rejection.",
+      "pattern": "/^Known outcomes of an? ([a-z]+) include ([a-z]+(?:, [a-z]+)* and [a-z]+)\\.$/"
+    },
+    {
+      "id": "G64",
+      "chapter": 5,
+      "kind": "domain",
+      "example": "The only outcomes of a request are acceptance, rejection and timeout.",
+      "pattern": "/^The only outcomes of a ([a-z]+) are ([a-z]+(?:, [a-z]+)* and [a-z]+)\\.$/"
+    },
+    {
+      "id": "G65",
+      "chapter": 5,
+      "kind": "coverage",
+      "example": "For every outcome of a request, this specification must define a response.",
+      "pattern": "/^For every outcome of a ([a-z]+), this specification must define a response\\.$/"
+    },
+    {
+      "id": "G66",
+      "chapter": 5,
+      "kind": "response",
+      "example": "When a request ends in rejection, its librarian must send a refusal.",
+      "pattern": "/^When a ([a-z]+) ends in ([a-z]+), its ([a-z]+) (must|must not) send a ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G67",
+      "chapter": 5,
+      "kind": "response",
+      "example": "When a request ends in timeout, the choice of response is implementation-defined.",
+      "pattern": "/^When a ([a-z]+) ends in ([a-z]+), the choice of response is implementation-defined\\.$/"
+    },
+    {
+      "id": "G68",
+      "chapter": 4,
+      "kind": "justification",
+      "example": "At second 7, the departure by Main for Second concerning confirmation is justified by maintenance.",
+      "pattern": "/^At second ([0-9]+), the departure by ([A-Z][a-zA-Z0-9]*) for ([A-Z][a-zA-Z0-9]*) concerning ([a-z]+) is justified by ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G69",
+      "chapter": 11,
+      "kind": "failureRule",
+      "example": "When the combined payload of a text message is invalid UTF-8, its endpoint must fail the connection.",
+      "pattern": "/^When the combined ([a-z]+(?: [a-z]+)*) of an? ([a-z]+(?: [a-z]+)?) is invalid UTF-8, its ([a-z]+) must fail the ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G70",
+      "chapter": 11,
+      "kind": "failure",
+      "example": "Local fails North because of Greeting.",
+      "pattern": "/^([A-Z][A-Za-z0-9]*) fails ([A-Z][A-Za-z0-9]*) because of ([A-Z][A-Za-z0-9]*)\\.$/"
+    },
+    {
+      "id": "G71",
+      "chapter": 14,
+      "kind": "condition",
+      "example": "For a request, eligible means verification and (funded and not restriction).",
+      "pattern": "/^For an? ([a-z]+(?: [a-z]+)?), ([a-z]+) means ([a-z ()]+)\\.$/"
+    },
+    {
+      "id": "G72",
+      "chapter": 14,
+      "kind": "conditional",
+      "example": "For a request, unless suspension applies, if eligible then its server must send a confirmation, otherwise it must send a refusal.",
+      "pattern": "/^For an? ([a-z]+(?: [a-z]+)?), (?:unless ([a-z]+) applies, )?if ([a-z]+) then its ([a-z]+) must send an? ([a-z]+)(?:, otherwise it must send an? ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G73",
+      "chapter": 15,
+      "kind": "fieldPredicate",
+      "example": "A request is eligible if its amount does not exceed its approved limit.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is ([a-z]+) if its ([a-z]+(?: [a-z]+)*?) (is less than|does not exceed|is at most|exceeds|is at least|equals|does not equal) its ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G74",
+      "chapter": 15,
+      "kind": "numberPredicate",
+      "example": "A request is free if its amount equals 0 cents.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is ([a-z]+) if its ([a-z]+(?: [a-z]+)*?) (is less than|does not exceed|is at most|exceeds|is at least|equals|does not equal) (0|-?[1-9][0-9]*)(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G75",
+      "chapter": 15,
+      "kind": "rangePredicate",
+      "example": "A request is standard if its amount is from 1 through 5000 cents.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is ([a-z]+) if its ([a-z]+(?: [a-z]+)*?) is from (0|-?[1-9][0-9]*) through (0|-?[1-9][0-9]*)(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G76",
+      "chapter": 16,
+      "kind": "calculation",
+      "example": "The total amount of a request equals its amount plus its processing fee.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*?) of an? ([a-z]+(?: [a-z]+)?) equals its ([a-z]+(?: [a-z]+)*?) (plus|minus|times|divided by) its ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G77",
+      "chapter": 17,
+      "kind": "aggregate",
+      "example": "The item count of an invoice equals the number of its items.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of an? ([a-z]+) equals the number of its ([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G78",
+      "chapter": 17,
+      "kind": "aggregate",
+      "example": "The total amount of an invoice equals the sum of the amounts of all its items.",
+      "pattern": "/^The ([a-z]+(?: [a-z]+)*) of an? ([a-z]+) equals the (sum|minimum|maximum) of the ([a-z]+(?: [a-z]+)*)s of all its ([a-z]+)s\\.$/"
+    },
+    {
+      "id": "G79",
+      "chapter": 17,
+      "kind": "quantifier",
+      "example": "An invoice is complete if every item has a known amount.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if (every|at least one|no) ([a-z]+) has a known ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G80",
+      "chapter": 17,
+      "kind": "quantifier",
+      "example": "An invoice is flagged if at least one item is excessive.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if (every|at least one|no) ([a-z]+) is ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G81",
+      "chapter": 18,
+      "kind": "role",
+      "example": "Every invoice belongs to exactly one customer.",
+      "pattern": "/^Every ([a-z]+) belongs to exactly one ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G82",
+      "chapter": 18,
+      "kind": "pathPredicate",
+      "example": "An invoice is overbudget if its total amount exceeds the spending limit of its customer's organization.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is ([a-z]+) if its ([a-z]+(?: [a-z]+)*?) (is less than|does not exceed|is at most|exceeds|is at least|equals|does not equal) the ([a-z]+(?: [a-z]+)*?) of its ((?:[a-z]+['’]s )*[a-z]+)\\.$/"
+    },
+    {
+      "id": "G83",
+      "chapter": 19,
+      "kind": "historicalValue",
+      "example": "From second 0 until second 10, the spending limit of East was 500 cents.",
+      "pattern": "/^From second ([0-9]+) until second ([0-9]+), the ([a-z]+(?: [a-z]+)*) of ([A-Z][a-zA-Z0-9]*) was (unknown|0|-?[1-9][0-9]*)(?: ([a-z]+))?\\.$/"
+    },
+    {
+      "id": "G84",
+      "chapter": 19,
+      "kind": "historicalPredicate",
+      "example": "An invoice is overbudget if its total amount exceeds the spending limit of its customer's organization at the issue time of the invoice.",
+      "pattern": "/^An? ([a-z]+(?: [a-z]+)?) is ([a-z]+) if its ([a-z]+(?: [a-z]+)*?) (is less than|does not exceed|is at most|exceeds|is at least|equals|does not equal) the ([a-z]+(?: [a-z]+)*?) of its ((?:[a-z]+['’]s )*[a-z]+) at the ([a-z]+(?: [a-z]+)*) of the \\1\\.$/"
+    },
+    {
+      "id": "G85",
+      "chapter": 20,
+      "kind": "temporalRole",
+      "example": "The organization of a customer can change over time.",
+      "pattern": "/^The ([a-z]+) of an? ([a-z]+) can change over time\\.$/"
+    },
+    {
+      "id": "G86",
+      "chapter": 20,
+      "kind": "historicalLink",
+      "example": "From second 0 until second 10, Buyer had East as its organization.",
+      "pattern": "/^From second ([0-9]+) until second ([0-9]+), ([A-Z][a-zA-Z0-9]*) had ([A-Z][a-zA-Z0-9]*) as its ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G87",
+      "chapter": 21,
+      "kind": "windowPredicate",
+      "example": "A customer is flagged if it belonged to more than 2 distinct organizations during the 30 days before its review time.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if it belonged to (more than|at least|fewer than|at most|exactly) (0|[1-9][0-9]*) distinct ([a-z]+)s during the (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) before its ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G88",
+      "chapter": 22,
+      "kind": "durationPredicate",
+      "example": "A customer is flagged if it spent more than 20 days in total with the same organization during the 30 days before its review time.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if it spent (more than|at least) (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) in total with the same ([a-z]+) during the (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) before its ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G89",
+      "chapter": 23,
+      "kind": "continuousPredicate",
+      "example": "A customer is flagged if it belonged to the same organization for more than 20 consecutive days during the 30 days before its review time.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if it belonged to the same ([a-z]+) for (more than|at least) (1 consecutive day|1 consecutive second|(?:[2-9]|[1-9][0-9]+) consecutive (?:days|seconds)) during the (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) before its ([a-z]+(?: [a-z]+)*)\\.$/"
+    },
+    {
+      "id": "G90",
+      "chapter": 24,
+      "kind": "tolerancePredicate",
+      "example": "A customer is flagged if it belonged to the same organization for at least 30 consecutive days during the 30 days before its review time, allowing interruptions of no more than 1 day each.",
+      "pattern": "/^An? ([a-z]+) is ([a-z]+) if it belonged to the same ([a-z]+) for (more than|at least) (1 consecutive day|1 consecutive second|(?:[2-9]|[1-9][0-9]+) consecutive (?:days|seconds)) during the (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) before its ([a-z]+(?: [a-z]+)*), allowing interruptions of no more than (1 day|1 second|(?:[2-9]|[1-9][0-9]+) (?:days|seconds)) each\\.$/"
+    },
+    {
+      "id": "G91",
+      "chapter": 25,
+      "kind": "evidenceRetention",
+      "example": "The system must retain at most 4 observations.",
+      "pattern": "/^The system must retain at most (1 observation|(?:0|[2-9]|[1-9][0-9]+) observations)\\.$/"
+    },
+    {
+      "id": "G92",
+      "chapter": 25,
+      "kind": "evidenceSurvival",
+      "example": "The conclusions must survive the loss of 2 observations.",
+      "pattern": "/^The conclusions must survive the loss of (1 observation|(?:0|[2-9]|[1-9][0-9]+) observations)\\.$/"
+    },
+    {
+      "id": "G93",
+      "chapter": 26,
+      "kind": "verificationTarget",
+      "example": "Verify the server response for a request when authentication is unknown and completion is true.",
+      "pattern": "/^Verify the ([a-z]+) response for an? ([a-z]+) when ([a-z]+ is (?:true|false|unknown)(?: and [a-z]+ is (?:true|false|unknown))*)\\.$/"
+    },
+    {
+      "id": "G94",
+      "chapter": 26,
+      "kind": "verificationOmission",
+      "example": "Omit the clerk rule triggered by authentication for a request.",
+      "pattern": "/^Omit the ([a-z]+) rule triggered by ([a-z]+) for an? ([a-z]+)\\.$/"
+    },
+    {
+      "id": "G95",
+      "chapter": 26,
+      "kind": "verificationAll",
+      "example": "Use all changed observations.",
+      "pattern": "/^Use all changed observations\\.$/"
+    },
+    {
+      "id": "G96",
+      "chapter": 26,
+      "kind": "verificationObservation",
+      "example": "Use the clerk observation for a request when authentication is false and completion is true and review is false.",
+      "pattern": "/^Use the ([a-z]+) observation for an? ([a-z]+) when ([a-z]+ is (?:true|false|unknown)(?: and [a-z]+ is (?:true|false|unknown))*)\\.$/"
+    },
+    {
+      "id": "G97",
+      "chapter": 27,
+      "kind": "namedVerification",
+      "example": "Name this verification full-review.",
+      "pattern": "/^Name this verification ([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\.$/"
+    },
+    {
+      "id": "G98",
+      "chapter": 28,
+      "kind": "repairPolicy",
+      "example": "The loss guarantee must be preserved.",
+      "pattern": "/^The (retention limit|loss guarantee|verification target|rule selection|observation selection) (must be preserved|may be revised)\\.$/"
+    }
+  ]
+}
