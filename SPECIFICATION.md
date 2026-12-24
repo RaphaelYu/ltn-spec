@@ -10,7 +10,7 @@ In [Library requests](examples/library.ltn), a librarian handles two requests. B
 
 > When a request ends in acceptance, its librarian must send a confirmation for that request within five seconds.
 
-The rule at line 14 binds each accepting request to its own librarian through the role declared on line 7. For First, the trigger is line 41, the actor link is line 31 and the send is line 43. The corresponding instance retains these four supporting lines, including the rule. The send at second 5 meets the inclusive deadline.
+The [rule at line 14](examples/library.ltn#L14) binds each accepting request to its own librarian through the role declared on line 7. For First, the trigger is line 41, the actor link is line 31 and the send is line 43. The corresponding instance retains these four supporting lines, including the rule. The send at second 5 meets the inclusive deadline.
 
 | Request | State after the two finish events | Deadline | Evidence through second 6 | Duty |
 | --- | --- | --- | --- | --- |
@@ -143,8 +143,35 @@ G57 accepts both recommendation directions with an explicit target. G68 records 
 
 ## 5. Compare readings
 
-For a minimum count, each distinct linked record contributes once. A complete list of one reviewer falls short of two. A partial list showing one reviewer leaves the result open. Three reviewers meet a minimum of two and exceed an exact count of two.
+In [Review assignments, line 7](examples/reviewers.ltn#L7), the minimum is two. For a minimum count, each distinct linked record contributes once. A complete list of one reviewer falls short of two. A partial list showing one reviewer leaves the result open. Three reviewers meet a minimum of two and exceed an exact count of two.
 
 When reporting an ambiguous reading, include the sentence, the declarations it needs, the evidence and the two results. Keep the smallest change that distinguishes them. A sentence can match a pattern and still have an unresolved reference.
 
 The catalog also lists the requirement annotation separately from G01–G98. It names a requirement and can identify predecessors. Keep the names distinct from record labels.
+
+## 6. Sources
+
+### Language conventions
+
+The [Draft 31 catalog](grammar.json) gives the ordered recognition patterns. These references explain the notation and data formats used in this draft.
+
+| Where used | Source and scope |
+| --- | --- |
+| Text and names | [RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) defines UTF-8. See the ASCII character table in [RFC 20](https://www.rfc-editor.org/rfc/rfc20.html) for the character repertoire. Draft 31 sets its own spelling and case restrictions. |
+| Recognition | [ECMA-262, 16th edition, §22.2](https://262.ecma-international.org/16.0/#sec-regexp-regular-expression-objects) defines ECMAScript regular expressions. Draft 31 supplies the order in which to try them. |
+| Values and time | [RFC 8259 §3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3) describes JSON values. [ECMA-262 §21.1.2.5](https://262.ecma-international.org/16.0/#sec-number.issafeinteger) defines the safe-integer test. The choice to preserve signed 64-bit field values as decimal strings belongs to this draft. |
+| Requirement words | Compare [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174 §2](https://www.rfc-editor.org/rfc/rfc8174.html#section-2) on IETF keywords and capitalization. The lowercase words in an LTN sentence have the consequences defined in §4 of this draft. |
+
+### WebSocket examples in the catalog
+
+Some examples adapt selected conditions from I. Fette and A. Melnikov, [*The WebSocket Protocol*, RFC 6455](https://www.rfc-editor.org/rfc/rfc6455.html), December 2011. The table identifies the source of each idea. The example sentences simplify the protocol to illustrate language features. The cited passages govern the protocol itself.
+
+| Catalog examples | What to look for in RFC 6455 |
+| --- | --- |
+| G01–G07 | [§2](https://www.rfc-editor.org/rfc/rfc6455.html#section-2) on the force of procedure steps, [§6.1](https://www.rfc-editor.org/rfc/rfc6455.html#section-6.1) on sending and interruption, and [§6.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-6.2) on receiving. The short step names are illustrative. |
+| G10–G13, G69 | [§5.4](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.4) on fragment order and assembly, [§5.6](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.6) on complete text messages, and [§8.1](https://www.rfc-editor.org/rfc/rfc6455.html#section-8.1) on invalid UTF-8. |
+| G15–G16 | [§9](https://www.rfc-editor.org/rfc/rfc6455.html#section-9) on which extensions a server can select from an offer. |
+| G17, G52, G55 | [§5.5.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2) on the Ping response, prior Close and timing advice. [§5.5.3](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.3) on matching application data and outstanding Pings. G52 illustrates the response and exception only. |
+| G34, G35, G37–G38 | [§4.1](https://www.rfc-editor.org/rfc/rfc6455.html#section-4.1) on version 13, [§5.5](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5) on the control frame payload limit, and [§7.4.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-7.4.2) on the private-use status code range. |
+
+The records, labels and event times in the examples are fictional. The five-second deadline in the library rule is an invented policy. RFC 6455 §5.5.2 gives qualitative timing advice and sets no five-second deadline.
