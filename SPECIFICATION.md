@@ -175,3 +175,29 @@ Some examples adapt selected conditions from I. Fette and A. Melnikov, [*The Web
 | G34, G35, G37–G38 | [§4.1](https://www.rfc-editor.org/rfc/rfc6455.html#section-4.1) on version 13, [§5.5](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5) on the control frame payload limit, and [§7.4.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-7.4.2) on the private-use status code range. |
 
 The records, labels and event times in the examples are fictional. The five-second deadline in the library rule is an invented policy. RFC 6455 §5.5.2 gives qualitative timing advice and sets no five-second deadline.
+
+## 7. Related Work & Research Foundations
+
+This section is informative. A **direct reference** identifies a source used in a convention or example in §6. A **research case** shows how we tested the limits of an interpretation. A **comparison** describes another approach to a similar problem. None of these studies changes the rules of Draft 31.
+
+### Controlled Natural Languages
+
+**Comparison.** How much freedom can a sentence leave its reader? Tobias Kuhn’s [A Survey and Classification of Controlled Natural Languages](https://aclanthology.org/J14-1005/) (2014) treats naturalness and precision as separate dimensions. Consider the reviewer example in this draft. Both “at least two” and “exactly two” sound natural. A third reviewer makes the difference between the two readings observable.
+
+### Formal Requirements and Verification
+
+**Comparison.** Dimitra Giannakopoulou and colleagues describe how FRET explains a structured requirement, translates it into logic and supports simulation in [Formal Requirements Elicitation with FRET](https://ntrs.nasa.gov/citations/20200001989) (2020). In §1 of this draft, a reader can check a deadline by tracing one request from acceptance to confirmation. The words “for that request” explain why a confirmation for First leaves the duty for Second open.
+
+**Research case.** We examined one condition in [3GPP TS 24.501 V18.11.1, §5.5.1.2.4, p. 343](https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.11.01_60/ts_124501v181101p.pdf#page=344). During initial registration, a device that receives a REGISTRATION ACCEPT containing a 5G-GUTI must acknowledge that identifier with REGISTRATION COMPLETE. If the identifier is absent, this particular trigger falls away. Other conditions may still require the same response.
+
+### Protocol Interpretation and Ambiguity
+
+**Direct reference.** The response and exception in G52 come from [RFC 6455 §5.5.2](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2). A reader checking whether a Pong is required needs to know whether the endpoint had already received a Close. The passage gives timing advice. The five-second deadline in §1 belongs to the fictional library.
+
+**Comparison.** Jane Yen and colleagues describe how a protocol author can clarify ambiguous passages before code generation in [Semi-Automated Protocol Disambiguation and Code Generation](https://raghavan.usc.edu/papers/sage-sigcomm21.pdf) (2021) and discuss the wider workflow in [Tools for Disambiguating RFCs](https://www.irtf.org/anrw/2021/anrw2021-final17.pdf) (2021). Maria Leonor Pacheco and colleagues study extraction of state machines from prose in [Automated Attack Synthesis by Extracting Finite State Machines from Protocol Specification Documents](https://arxiv.org/abs/2202.09470) (2022). Draft 31 starts with an explicit reading. The source link lets a reviewer check which conditions that reading preserves.
+
+### Readability and Human Understanding
+
+**Research case.** We examined Figure 4 and the following paragraph in §6.1 of Tobias Kuhn’s [The Understandability of OWL Statements in Controlled English](https://semantic-web-journal.net/sites/default/files/swj167.pdf#page=9) (manuscript, p. 9). The study compared Attempto Controlled English with an experimental Manchester-like language. Uncertain answers and timeouts earned half credit. The reported averages apply to those participants, tasks and scoring rules.
+
+The study did not test LTN. A separate question for this draft is whether a new reader can explain why Second is still open at second 6 and what would change the answer at second 7.
