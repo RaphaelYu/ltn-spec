@@ -16,8 +16,12 @@ Does a third reviewer break this rule? No. Replacing “at least” with “exac
 
 Use a fictional example. Include the draft, chapter or rule ID, the smallest relevant passage and what each reading would predict. Avoid personal or confidential material. For a proposed change, show one example whose meaning should change and one that must stay the same. Review changes to wording and grammar together.
 
-This repository covers the language only. Draft 31 is under review.
+Draft 31 is under review.
+
+## Encrelume Journal
+
+Read the [seven essays by Ruifei Yu](journal/README.md) on the design of Tramelume, how to interpret evidence and where a reader’s own AI can help. The essays are companion reading. The specification defines the language.
 
 ## Licenses
 
-The prose is available under CC BY 4.0. The grammar and examples are available under MIT. See [licensing and attribution](LICENSE.md).
+The prose in this README and SPECIFICATION.md is available under CC BY 4.0. The grammar and examples are available under MIT. See [licensing and attribution](LICENSE.md).
